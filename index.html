@@ -104,10 +104,26 @@ form.card{display:flex;flex-direction:column;gap:6px}
 .brand svg{width:132px;height:132px;flex:none;filter:drop-shadow(0 0 18px #ffb21f59);transition:transform .4s}.brand:hover svg{transform:scale(1.07)}.brand>div{flex:1 1 260px}
 .brand strong{display:block;font:700 clamp(1.3rem,4.6vw,2.2rem)/1.2 Sora,sans-serif;letter-spacing:.04em}.brand strong span{display:block;font-size:1.7em;letter-spacing:.14em;background:linear-gradient(90deg,#ffe27a,#ffb21f,#ff7ab0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand small{display:block;margin-top:8px;color:#d9cdfa}.brand em{display:block;margin-top:6px;font-style:normal;font-weight:600;color:#6fe7ff;letter-spacing:.06em}
+.bc-wrap{margin:0}.bc-wrap .btn{border:0;cursor:pointer;font:inherit;font-weight:600;margin-top:14px}
+.bcard{container-type:inline-size;width:90mm;max-width:100%;aspect-ratio:9/5;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bc-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:5cqw 6cqw 4cqw;border-bottom:1.6cqw solid var(--cable);border-radius:2cqw;overflow:hidden;color:#fdfaff;background:linear-gradient(130deg,#12062c,#3b1a82);line-height:1.35}
+.bc-top{display:flex;align-items:center;gap:4cqw}.bc-top img{width:17cqw;height:17cqw;flex:none}
+.bc-top b{display:block;font:700 5.6cqw/1.2 Sora,system-ui,sans-serif}.bc-top span{display:block;font-size:3.1cqw;color:#6fe7ff}
+.bc-name b{display:block;font:700 4.6cqw Sora,system-ui,sans-serif;color:#ffd35c}.bc-name span,.bc-info{display:block;font-size:3.2cqw}
+.bc-info span{display:block}.bc-info .bc-serv{margin-top:1cqw;color:#d9cdfa;font-size:2.8cqw}
+#bc-sheet{display:none}
+@media print{
+body.bc-printing{background:#fff}body.bc-printing::before{display:none}body.bc-printing>:not(#bc-sheet){display:none!important}
+body.bc-printing #bc-sheet{display:grid;grid-template-columns:repeat(2,90mm);grid-auto-rows:50mm;gap:4mm 6mm;justify-content:center}
+#bc-sheet .bc-in{border-radius:0}}
+#card{margin:56px 0 24px;padding:32px 20px;border:2px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--link) 7%,transparent);text-align:center}
+#card h2::after{margin-left:auto;margin-right:auto}#card .bcard{margin:14px auto 0;text-align:left}
+#card+section{border-top:2px solid var(--line);margin-top:48px;padding-top:48px}
+@page{size:A4;margin:10mm}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#home" class="on">Home</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#app">Log in</a><button id="mode" type="button">Light / dark</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></div></nav>
+<nav><div class="wrap"><a href="#home" class="on">Home</a><a href="#services">Services</a><a href="#card">Business card</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="#app">Log in</a><button id="mode" type="button">Light / dark</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></div></nav>
 <header id="home"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
 
 <div class="hero"><div><h1>Sudi Mustefa Edris</h1><p class="role" aria-hidden="true">I <span id="typed">am an information security professional</span></p>
@@ -156,14 +172,16 @@ form.card{display:flex;flex-direction:column;gap:6px}
 <a href="mailto:sudimustefa2012@gmail.com?subject=Service%20request">Or email me directly</a>
 </form>
 </section>
-<section id="experience"><h2>Experience</h2>
-<ul class="path">
-<li><h3>System Administrator and ICT Director</h3><p>Borikof Trading Share Company, 3 years</p></li>
-<li><h3>Converged Security Team Leader</h3><p>Adama Investment Group, 1 year 2 months</p></li>
-<li><h3>Instructor</h3><p>Harambee University, Adama Main Campus, 5 years</p></li>
-<li><h3>Technician</h3><p>Harambee University, Adama Main Campus, 1 year</p></li>
-<li><h3>ICT Teacher</h3><p>Kegna Secondary and Preparatory School, 2 years</p></li>
-</ul></section>
+<section id="card"><div class="bc-wrap"><h2>Business card</h2>
+<p class="soft">Prints 10 cards on one A4 sheet.</p>
+<div class="bcard" id="bcard"><div class="bc-in">
+<div class="bc-top"><img alt="" id="bc-logo"><div><b translate="no">SUDI TECH SOLUTION</b><span>Secure. Connect. Create.</span></div></div>
+<div class="bc-name"><b translate="no">Sudi Mustefa Edris</b><span>Professional IT, network and security services</span></div>
+<div class="bc-info" translate="no"><span>+251 921 713 568 (WhatsApp, Telegram)</span><span>sudimustefa2012@gmail.com</span></div>
+<div class="bc-info"><span class="bc-serv">Networks, CCTV, websites, mobile apps, IT supply</span></div>
+</div></div>
+<button class="btn" type="button" id="bc-print">Print business cards</button>
+<p class="soft" id="bc-note" role="status" hidden>If the print window did not open, open this page in Chrome or Safari and press the button again.</p></div></section>
 <section id="education"><h2>Education and certifications</h2>
 <div class="rows">
 <div><b>2024</b><span>MSc in Project Management, Harambee University</span></div>
@@ -173,6 +191,14 @@ form.card{display:flex;flex-direction:column;gap:6px}
 <div><b>Cisco</b><span>CCNA, Routing and Switching</span></div>
 <div><b>Recognition</b><span>Harambee University certificate for outstanding community service</span></div>
 </div></section>
+<section id="experience"><h2>Experience</h2>
+<ul class="path">
+<li><h3>System Administrator and ICT Director</h3><p>Borikof Trading Share Company, 3 years</p></li>
+<li><h3>Converged Security Team Leader</h3><p>Adama Investment Group, 1 year 2 months</p></li>
+<li><h3>Instructor</h3><p>Harambee University, Adama Main Campus, 5 years</p></li>
+<li><h3>Technician</h3><p>Harambee University, Adama Main Campus, 1 year</p></li>
+<li><h3>ICT Teacher</h3><p>Kegna Secondary and Preparatory School, 2 years</p></li>
+</ul></section>
 <section id="skills"><h2>Skills</h2>
 <div class="rows">
 <div><b>Networking</b><span>Network design and administration, router and switch configuration, VLANs</span></div>
@@ -181,11 +207,6 @@ form.card{display:flex;flex-direction:column;gap:6px}
 <div><b>Support and office</b><span>Computer maintenance and troubleshooting, Word, Excel, PowerPoint</span></div>
 <div><b>Languages</b><span>Afaan Oromo, Amharic, English</span></div>
 </div></section>
-<section id="projects"><h2>Projects</h2>
-<h3>Web-based Construction Management System</h3>
-<p>A PHP system built as a university project at Mizan-Tepi.</p>
-<p class="soft">My final-year project was graded A and recognized as best project. I have also built smaller projects in Java, C#, C++, ASP.NET, JSP and Android.</p>
-</section>
 </main>
 <footer id="contact"><div class="wrap"><h2>Contact</h2>
 <p><a href="mailto:sudimustefa2012@gmail.com">sudimustefa2012@gmail.com</a></p>
@@ -225,6 +246,11 @@ const D={
 'Contact':['Quunnamtii','አድራሻ'],
 'Secure. Connect. Create.':['Eegi. Walqunnamsiisi. Uumi.','እንጠብቃለን። እናገናኛለን። እንፈጥራለን።'],
 'Professional IT, network and security services':['Tajaajila ogummaa IT, neetwoorkii fi nageenyaa','ሙያዊ የአይቲ፣ የኔትወርክ እና የደህንነት አገልግሎቶች'],
+'Business card':['Kaardii daldalaa','የንግድ ካርድ'],
+'Prints 10 cards on one A4 sheet.':['Waraqaa A4 tokko irratti kaardii 10 maxxansa.','በአንድ A4 ወረቀት ላይ 10 ካርዶችን ያትማል።'],
+'Print business cards':['Kaardii daldalaa maxxansi','የንግድ ካርዶችን አትም'],
+'Networks, CCTV, websites, mobile apps, IT supply':['Neetwoorkii, CCTV, weebsaayitii, appii mobaayilaa, dhiyeessii IT','ኔትወርክ፣ CCTV፣ ድረ-ገጾች፣ የሞባይል መተግበሪያዎች፣ የአይቲ አቅርቦት'],
+'If the print window did not open, open this page in Chrome or Safari and press the button again.':['Foddaan maxxansaa yoo hin banamne, fuula kana Chrome ykn Safari irratti banaatii furtuu sana irra deebiin tuqaa.','የህትመት መስኮቱ ካልተከፈተ ይህን ገጽ በChrome ወይም Safari ከፍተው ቁልፉን እንደገና ይጫኑ።'],
 'General message':['Ergaa waliigalaa','አጠቃላይ መልእክት'],
 "Your name":["Maqaa keessan", "ስምዎ"],
 "Your email":["Imeelii keessan", "ኢሜይልዎ"],
@@ -294,6 +320,25 @@ document.documentElement.lang=l;sel.value=l}
 sel.onchange=()=>{set(sel.value);try{localStorage.setItem('lang',sel.value)}catch(e){}};
 let s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
 set(s);
+})();
+</script>
+<script>
+(function(){
+const svg=document.querySelector('.brand svg').cloneNode(true);
+svg.querySelectorAll('style,.strun').forEach(e=>e.remove());
+svg.setAttribute('width','240');svg.setAttribute('height','240');
+document.getElementById('bc-logo').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+const done=()=>{document.body.classList.remove('bc-printing');const s=document.getElementById('bc-sheet');if(s)s.remove()};
+addEventListener('afterprint',done);
+document.getElementById('bc-print').onclick=()=>{
+done();
+const sheet=document.createElement('div');sheet.id='bc-sheet';
+for(let i=0;i<10;i++){const c=document.getElementById('bcard').cloneNode(true);c.removeAttribute('id');c.querySelector('img').removeAttribute('id');sheet.appendChild(c)}
+document.body.appendChild(sheet);document.body.classList.add('bc-printing');
+const note=document.getElementById('bc-note');note.hidden=true;
+let opened=false;const mark=()=>{opened=true};addEventListener('beforeprint',mark,{once:true});
+try{window.print()}catch(e){}
+setTimeout(()=>{removeEventListener('beforeprint',mark);if(!opened)note.hidden=false},1000)};
 })();
 </script>
 <div id="app" hidden></div>
