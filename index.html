@@ -41,7 +41,7 @@ nav{position:sticky;top:env(safe-area-inset-top,0);z-index:11;background:var(--b
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--band);z-index:12}
 nav .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-top:12px;padding-bottom:12px}
 nav a{border-bottom:2px solid transparent}nav a:hover,nav a.on{border-color:var(--cable)}
-#mode{margin-left:auto;background:none;color:var(--on);border:1px solid #ffffff66;border-radius:20px;padding:4px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+#mode,#stats{margin-left:auto;background:none;color:var(--on);border:1px solid #ffffff66;border-radius:20px;padding:4px 14px;font:inherit;font-size:.9rem;cursor:pointer}
 header{position:relative;overflow:hidden;padding:64px 0;background:linear-gradient(130deg,#1d0b45,#5b21b6 55%,#be2a78)}
 #net{position:absolute;inset:0;width:100%;height:100%}header .wrap{position:relative}
 .role{font:600 1.5rem Sora,sans-serif;color:var(--cable);min-height:3.2em;margin:12px 0 0}@media(max-width:600px){.role{font-size:1.2rem;min-height:4.8em}}
@@ -58,7 +58,7 @@ h2::after{content:"";display:block;width:56px;height:4px;background:var(--cable)
 .social span{border:2px dashed #ffffff66;border-radius:24px;padding:6px 20px;opacity:.7}.social svg{margin-right:6px}
 nav a,#mode,.social a,.social svg,.hero img,.path li,#projects h3{transition:.25s}
 nav a:hover,#projects h3:hover{color:var(--cable)}
-#mode:hover{background:var(--cable);border-color:var(--cable);color:#10273a}
+#mode:hover,#stats:hover{background:var(--cable);border-color:var(--cable);color:#10273a}
 .hero img:hover{transform:scale(1.05) rotate(2deg);box-shadow:0 0 0 14px #f2b70555,0 24px 48px #0008}
 .path li:hover{transform:translateX(8px)}
 .path li.hide:hover{transform:translateY(24px)}
@@ -120,10 +120,28 @@ body.bc-printing #bc-sheet{display:grid;grid-template-columns:repeat(2,90mm);gri
 #card h2::after{margin-left:auto;margin-right:auto}#card .bcard{margin:14px auto 0;text-align:left}
 #card+section{border-top:2px solid var(--line);margin-top:48px;padding-top:48px}
 @page{size:A4;margin:10mm}
+#stats+#mode{margin-left:0}
+#dash{width:min(440px,92vw);border:2px solid var(--line);border-radius:16px;padding:22px;background:#fff;color:#1c1038;text-align:center}
+#dash::backdrop{background:#000a}#dash h2{margin-top:0;color:#4c1d95}#dash h2::after{margin-left:auto;margin-right:auto}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-grid div{background:#f0e9fd;border-radius:10px;padding:12px}
+.dash-grid span{display:block;font-size:.85rem}.dash-grid b{font-size:1.8rem}
+#dash a{color:#4c1d95}#dash .btn{border:0;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#home" class="on">Home</a><a href="#services">Services</a><a href="#card">Business card</a><a href="#education">Education</a><a href="#login">Log in</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="mode" type="button">Light / dark</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></div></nav>
+<nav><div class="wrap"><a href="#home" class="on">Home</a><a href="#services">Services</a><a href="#card">Business card</a><a href="#education">Education</a><a href="#login">Log in</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="stats" type="button">Analytics</button><button id="mode" type="button">Light / dark</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></div></nav>
+<dialog id="dash" aria-labelledby="dash-h">
+<h2 id="dash-h">Website dashboard</h2>
+<div class="dash-grid">
+<div><span>Today</span><b data-start="today">–</b></div>
+<div><span>Last 7 days</span><b data-start="week">–</b></div>
+<div><span>Last 30 days</span><b data-start="month">–</b></div>
+<div><span>All time</span><b data-start="">–</b></div>
+</div>
+<p id="dash-note" role="status"></p>
+<p><a id="dash-full" target="_blank" rel="noopener" hidden>Open full report</a></p>
+<button class="btn" type="button" id="dash-close">Close</button>
+</dialog>
 <header id="home"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
 
 <div class="hero"><div><h1>Sudi Mustefa Edris</h1><p class="role" aria-hidden="true">I <span id="typed">am an information security professional</span></p>
@@ -185,7 +203,7 @@ body.bc-printing #bc-sheet{display:grid;grid-template-columns:repeat(2,90mm);gri
 <section id="education"><h2>Education and certifications</h2>
 <div class="rows">
 <div><b>2024</b><span>MSc in Project Management, Harambee University</span></div>
-<div><b>2019</b><span>BSc in Information Systems, Mizan-Tepi University (CGPA 3.11)</span></div>
+<div><b>2019</b><span>BSc in Information Systems, Mizan-Tepi University</span></div>
 <div><b>2025</b><span>Level IV, Web Development and Database Administration, Ministry of Labor and Skills (valid to May 2028)</span></div>
 <div><b>2021</b><span>Level IV, Hardware and Network Servicing, Federal TVET Agency (valid to October 2024)</span></div>
 <div><b>Cisco</b><span>CCNA, Routing and Switching</span></div>
@@ -253,6 +271,11 @@ const D={
 'Print business cards':['Kaardii daldalaa maxxansi','የንግድ ካርዶችን አትም'],
 'Networks, CCTV, websites, mobile apps, IT supply':['Neetwoorkii, CCTV, weebsaayitii, appii mobaayilaa, dhiyeessii IT','ኔትወርክ፣ CCTV፣ ድረ-ገጾች፣ የሞባይል መተግበሪያዎች፣ የአይቲ አቅርቦት'],
 'If the print window did not open, open this page in Chrome or Safari and press the button again.':['Foddaan maxxansaa yoo hin banamne, fuula kana Chrome ykn Safari irratti banaatii furtuu sana irra deebiin tuqaa.','የህትመት መስኮቱ ካልተከፈተ ይህን ገጽ በChrome ወይም Safari ከፍተው ቁልፉን እንደገና ይጫኑ።'],
+'Analytics':['Xiinxala','ትንታኔ'],
+'Website dashboard':['Daashboordii weebsaayitii','የድረ-ገጽ ዳሽቦርድ'],
+'Today':['Har’a','ዛሬ'],'Last 7 days':['Guyyoota 7 darban','ያለፉት 7 ቀናት'],
+'Last 30 days':['Guyyoota 30 darban','ያለፉት 30 ቀናት'],'All time':['Yeroo hunda','ሁሉም ጊዜ'],
+'Open full report':['Gabaasa guutuu bani','ሙሉ ሪፖርቱን ክፈት'],'Close':['Cufi','ዝጋ'],
 'General message':['Ergaa waliigalaa','አጠቃላይ መልእክት'],
 "Your name":["Maqaa keessan", "ስምዎ"],
 "Your email":["Imeelii keessan", "ኢሜይልዎ"],
@@ -292,7 +315,7 @@ const D={
 'Kegna Secondary and Preparatory School, 2 years':['Mana Barumsaa Sadarkaa 2ffaa fi Qophaa’inaa Keenyaa, waggaa 2','ኬኛ ሁለተኛ ደረጃ እና መሰናዶ ትምህርት ቤት፣ 2 ዓመት'],
 'Education and certifications':['Barnoota fi Ragaalee','ትምህርት እና የምስክር ወረቀቶች'],
 'MSc in Project Management, Harambee University':['Digirii lammaffaa (MSc) Bulchiinsa Pirojektii, Yuunivarsiitii Harambee','MSc በፕሮጀክት ማኔጅመንት፣ ሐራምቤ ዩኒቨርሲቲ'],
-'BSc in Information Systems, Mizan-Tepi University (CGPA 3.11)':['Digirii jalqabaa (BSc) Sirna Odeeffannoo, Yuunivarsiitii Miizaan-Teeppii (CGPA 3.11)','BSc በኢንፎርሜሽን ሲስተምስ፣ ሚዛን-ቴፒ ዩኒቨርሲቲ (CGPA 3.11)'],
+'BSc in Information Systems, Mizan-Tepi University':['Digirii jalqabaa (BSc) Sirna Odeeffannoo, Yuunivarsiitii Miizaan-Teeppii','BSc በኢንፎርሜሽን ሲስተምስ፣ ሚዛን-ቴፒ ዩኒቨርሲቲ'],
 'Level IV, Web Development and Database Administration, Ministry of Labor and Skills (valid to May 2028)':['Sadarkaa IV, Misooma Weebii fi Bulchiinsa Kuusdeetaa, Ministeera Hojii fi Ogummaa (hanga Caamsaa 2028)','ደረጃ IV፣ የድር ልማት እና ዳታቤዝ አስተዳደር፣ የሥራና ክህሎት ሚኒስቴር (እስከ ሜይ 2028 የሚያገለግል)'],
 'Level IV, Hardware and Network Servicing, Federal TVET Agency (valid to October 2024)':['Sadarkaa IV, Tajaajila Haardiweerii fi Neetwoorkii, Ejensii TVET Federaalaa (hanga Onkololeessa 2024)','ደረጃ IV፣ ሃርድዌር እና ኔትወርክ አገልግሎት፣ የፌዴራል ቴክኒክና ሙያ ኤጀንሲ (እስከ ኦክቶበር 2024 የሚያገለግል)'],
 'Recognition':['Beekamtii','እውቅና'],
@@ -341,6 +364,30 @@ const note=document.getElementById('bc-note');note.hidden=true;
 let opened=false;const mark=()=>{opened=true};addEventListener('beforeprint',mark,{once:true});
 try{window.print()}catch(e){}
 setTimeout(()=>{removeEventListener('beforeprint',mark);if(!opened)note.hidden=false},1000)};
+})();
+</script>
+<script>
+(function(){
+// Put your GoatCounter code between the quotes: for https://CODE.goatcounter.com write CODE
+const GC_CODE='';
+const url=GC_CODE&&'https://'+GC_CODE+'.goatcounter.com';
+if(url){const t=document.createElement('script');t.async=true;t.src='https://gc.zgo.at/count.js';t.dataset.goatcounter=url+'/count';document.body.appendChild(t)}
+const dash=document.getElementById('dash'),note=document.getElementById('dash-note'),full=document.getElementById('dash-full');
+if(url){full.href=url;full.hidden=false}
+let timer;
+async function load(){
+if(!url){note.textContent='Analytics is not set up yet.';return}
+let failed=false;
+await Promise.all([...dash.querySelectorAll('[data-start]')].map(async el=>{
+let q=el.dataset.start;
+if(q==='today'){const d=new Date();q=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+try{const r=await fetch(url+'/counter/TOTAL.json'+(q?'?start='+q:''));if(!r.ok)throw 0;el.textContent=(await r.json()).count}
+catch(e){failed=true;el.textContent='–'}}));
+note.textContent=failed?'Some figures are not available yet.':'Figures can be delayed.';
+}
+document.getElementById('stats').onclick=()=>{dash.showModal();load();timer=setInterval(load,60000)};
+document.getElementById('dash-close').onclick=()=>dash.close();
+dash.addEventListener('close',()=>clearInterval(timer));
 })();
 </script>
 <div id="app" hidden></div>
