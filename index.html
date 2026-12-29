@@ -99,6 +99,7 @@ form.card{display:flex;flex-direction:column;gap:6px}
 #app .qr{background:#fff;border-radius:8px;max-width:220px}
 .tools{float:right;display:none;gap:4px}.editing .tools{display:flex}.w.off{display:none}.editing .w.off{display:block;opacity:.5}
 .services{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;counter-reset:s}.services li{counter-increment:s;border-top:4px solid var(--cable);border-radius:8px;padding:16px 18px;background:color-mix(in srgb,var(--link) 9%,transparent);font-weight:600;transition:transform .25s,box-shadow .25s}.services li::before{content:counter(s,decimal-leading-zero);display:block;font:700 1.5rem Sora,sans-serif;color:var(--link)}.services li:hover{transform:translateY(-6px);box-shadow:0 10px 24px #7c3aed40}
+.req{display:grid;gap:6px;max-width:560px;margin-top:32px;scroll-margin-top:80px}.req label{font-weight:600}.req input,.req select,.req textarea{width:100%;font:inherit;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.req button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:600}.req .hp{display:none}
 </style>
 </head>
 <body>
@@ -128,7 +129,19 @@ form.card{display:flex;flex-direction:column;gap:6px}
 <li>Router, switch, CCTV, access control and server configuration</li>
 <li>IT equipment supply at competitive prices with attractive business offers</li>
 </ul>
-<a class="btn" href="#contact">Request a service</a>
+<a class="btn" href="#request">Request a service</a>
+<form class="req" id="request" action="https://formsubmit.co/sudimustefa2012@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New service request from your website">
+<input type="hidden" name="_template" value="table">
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="r-name">Your name</label><input id="r-name" name="name" autocomplete="name" maxlength="100" required>
+<label for="r-email">Your email</label><input id="r-email" type="email" name="email" autocomplete="email" required>
+<label for="r-phone">Phone (optional)</label><input id="r-phone" type="tel" name="phone" autocomplete="tel">
+<label for="r-service">Service</label><select id="r-service" name="service"><option value="Information security">Information security</option><option value="Mobile application development">Mobile application development</option><option value="Website development">Website development</option><option value="Network design, installation and maintenance">Network design, installation and maintenance</option><option value="Multimedia editing and graphic design">Multimedia editing and graphic design</option><option value="Physical security installation (CCTV, access control)">Physical security installation (CCTV, access control)</option><option value="Office machine maintenance">Office machine maintenance</option><option value="Router, switch, CCTV, access control and server configuration">Router, switch, CCTV, access control and server configuration</option><option value="IT equipment supply at competitive prices with attractive business offers">IT equipment supply at competitive prices with attractive business offers</option></select>
+<label for="r-msg">Message</label><textarea id="r-msg" name="message" rows="5" maxlength="2000" required></textarea>
+<button class="btn" type="submit">Send request</button>
+<a href="mailto:sudimustefa2012@gmail.com?subject=Service%20request">Or email me directly</a>
+</form>
 </section>
 <section id="experience"><h2>Experience</h2>
 <ul class="path">
@@ -197,6 +210,13 @@ const D={
 'Skills':['Dandeettii','ክህሎቶች'],
 'Projects':['Pirojektoota','ፕሮጀክቶች'],
 'Contact':['Quunnamtii','አድራሻ'],
+"Your name":["Maqaa keessan", "ስምዎ"],
+"Your email":["Imeelii keessan", "ኢሜይልዎ"],
+"Phone (optional)":["Bilbila (dirqama miti)", "ስልክ (ካስፈለገ)"],
+"Service":["Tajaajila", "አገልግሎት"],
+"Message":["Ergaa", "መልእክት"],
+"Send request":["Gaaffii ergi", "ጥያቄ ላክ"],
+"Or email me directly":["Yookiin kallattiin imeelii naaf ergaa", "ወይም በቀጥታ ኢሜይል ይላኩልኝ"],
 "Services":["Tajaajiloota", "አገልግሎቶች"],
 "Professional services I offer to individuals and organizations.":["Tajaajiloota ogummaa namoota dhuunfaa fi dhaabbilee dhiyeessu.", "ለግለሰቦች እና ለድርጅቶች የምሰጣቸው ሙያዊ አገልግሎቶች።"],
 "Request a service":["Tajaajila gaafadhu", "አገልግሎት ይጠይቁ"],
@@ -248,7 +268,7 @@ const D={
 'Oromia, Ethiopia':['Oromiyaa, Itoophiyaa','ኦሮሚያ፣ ኢትዮጵያ']};
 const W={en:['am an information security professional','develop mobile applications','build websites','design, install and maintain networks','edit multimedia and design graphics','install physical security (CCTV, access control)','maintain any office machine','configure routers, switches, security cameras (CCTV), access control and servers','supply IT equipment at competitive prices with attractive business offers'],om:['Ani ogeessa nageenya odeeffannooti','Appilikeeshinii mobaayilaa nan hojjedha','Weebsaayitii nan hojjedha','Neetwoorkii nan qopheessa, nan diriirsa, nan suphas','Multimidiyaa nan gulaala, dizaayinii giraafiksii nan hojjedha','Sirna nageenyaa (CCTV, to’annoo seensaa) nan diriirsa','Maashinii waajjiraa kamiyyuu nan suphas','Raawutarii, siwiichii, kaameraa nageenyaa (CCTV), to’annoo seensaa fi sarvarii nan qindeessa','Meeshaalee IT gatii dorgomaa fi dhiyeessii daldalaa hawwataa ta’een nan dhiyeessa'],am:['የመረጃ ደህንነት ባለሙያ ነኝ','የሞባይል መተግበሪያዎችን እሠራለሁ','ድረ-ገጾችን እሠራለሁ','ኔትወርክ እነድፋለሁ፣ እዘረጋለሁ፣ እጠግናለሁ','መልቲሚዲያ አርትዖት እና ግራፊክስ ዲዛይን እሠራለሁ','የደህንነት መሣሪያዎችን (CCTV፣ የመግቢያ ቁጥጥር) እገጥማለሁ','ማንኛውንም የቢሮ ማሽን እጠግናለሁ','ራውተር፣ ስዊች፣ የደህንነት ካሜራ (CCTV)፣ የመግቢያ ቁጥጥር እና ሰርቨር አዋቅራለሁ','የአይቲ መሣሪያዎችን በተመጣጣኝ ዋጋ እና ማራኪ የንግድ አቅርቦት አቀርባለሁ']};
 const nodes=[],tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-let n;while(n=tw.nextNode()){const k=n.nodeValue.trim();if(D[k]&&!n.parentNode.closest('script,select'))nodes.push([n,n.nodeValue,k])}
+let n;while(n=tw.nextNode()){const k=n.nodeValue.trim();if(D[k]&&!n.parentNode.closest('script,#lang'))nodes.push([n,n.nodeValue,k])}
 const typed=document.getElementById('typed'),pre=typed.previousSibling,sel=document.getElementById('lang');
 function set(l){if(!W[l])l='en';const i=l==='om'?0:1;
 nodes.forEach(([node,o,k])=>node.nodeValue=l==='en'?o:o.replace(k,D[k][i]));
