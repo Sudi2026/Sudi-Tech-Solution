@@ -39,7 +39,7 @@ footer a{color:var(--on)}
 
 nav{position:sticky;top:env(safe-area-inset-top,0);z-index:11;background:var(--band);margin:0;border-bottom:1px solid #ffffff22}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--band);z-index:12}
-nav .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-top:12px;padding-bottom:12px}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-top:12px;padding-bottom:12px}
 nav a{border-bottom:2px solid transparent}nav a:hover,nav a.on{border-color:var(--cable)}
 #mode{margin-left:auto;background:none;color:var(--on);border:1px solid #ffffff66;border-radius:20px;padding:4px 14px;font:inherit;font-size:.9rem;cursor:pointer}
 header{position:relative;overflow:hidden;padding:64px 0;background:linear-gradient(130deg,#1d0b45,#5b21b6 55%,#be2a78)}
@@ -98,10 +98,11 @@ form.card{display:flex;flex-direction:column;gap:6px}
 .axis{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft)}
 #app .qr{background:#fff;border-radius:8px;max-width:220px}
 .tools{float:right;display:none;gap:4px}.editing .tools{display:flex}.w.off{display:none}.editing .w.off{display:block;opacity:.5}
+.services{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;counter-reset:s}.services li{counter-increment:s;border-top:4px solid var(--cable);border-radius:8px;padding:16px 18px;background:color-mix(in srgb,var(--link) 9%,transparent);font-weight:600;transition:transform .25s,box-shadow .25s}.services li::before{content:counter(s,decimal-leading-zero);display:block;font:700 1.5rem Sora,sans-serif;color:var(--link)}.services li:hover{transform:translateY(-6px);box-shadow:0 10px 24px #7c3aed40}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#home" class="on">Home</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#app">Log in</a><button id="mode" type="button">Light / dark</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></div></nav>
+<nav><div class="wrap"><a href="#home" class="on">Home</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#app">Log in</a><button id="mode" type="button">Light / dark</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></div></nav>
 <header id="home"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
 
 <div class="hero"><div><h1>Sudi Mustefa Edris</h1><p class="role" aria-hidden="true">I <span id="typed">am an information security professional</span></p>
@@ -113,6 +114,21 @@ form.card{display:flex;flex-direction:column;gap:6px}
 <section id="about"><h2>Welcome</h2>
 <p>I am an Information Systems graduate with an MSc in Project Management and hands-on experience in system administration, ICT leadership, network security and teaching.</p>
 <p>I am looking for a challenging environment where I can grow professionally and bring creativity to the organization.</p>
+</section>
+<section id="services"><h2>Services</h2>
+<p>Professional services I offer to individuals and organizations.</p>
+<ul class="services">
+<li>Information security</li>
+<li>Mobile application development</li>
+<li>Website development</li>
+<li>Network design, installation and maintenance</li>
+<li>Multimedia editing and graphic design</li>
+<li>Physical security installation (CCTV, access control)</li>
+<li>Office machine maintenance</li>
+<li>Router, switch, CCTV, access control and server configuration</li>
+<li>IT equipment supply at competitive prices with attractive business offers</li>
+</ul>
+<a class="btn" href="#contact">Request a service</a>
 </section>
 <section id="experience"><h2>Experience</h2>
 <ul class="path">
@@ -181,6 +197,18 @@ const D={
 'Skills':['Dandeettii','ክህሎቶች'],
 'Projects':['Pirojektoota','ፕሮጀክቶች'],
 'Contact':['Quunnamtii','አድራሻ'],
+"Services":["Tajaajiloota", "አገልግሎቶች"],
+"Professional services I offer to individuals and organizations.":["Tajaajiloota ogummaa namoota dhuunfaa fi dhaabbilee dhiyeessu.", "ለግለሰቦች እና ለድርጅቶች የምሰጣቸው ሙያዊ አገልግሎቶች።"],
+"Request a service":["Tajaajila gaafadhu", "አገልግሎት ይጠይቁ"],
+"Information security":["Nageenya odeeffannoo", "የመረጃ ደህንነት"],
+"Mobile application development":["Misooma appilikeeshinii mobaayilaa", "የሞባይል መተግበሪያ ልማት"],
+"Website development":["Misooma weebsaayitii", "የድረ-ገጽ ልማት"],
+"Network design, installation and maintenance":["Dizaayinii, diriirsa fi suphaa neetwoorkii", "የኔትወርክ ዲዛይን፣ ዝርጋታ እና ጥገና"],
+"Multimedia editing and graphic design":["Gulaala multimidiyaa fi dizaayinii giraafiksii", "የመልቲሚዲያ አርትዖት እና ግራፊክስ ዲዛይን"],
+"Physical security installation (CCTV, access control)":["Diriirsa sirna nageenyaa (CCTV, to’annoo seensaa)", "የደህንነት መሣሪያዎች ገጠማ (CCTV፣ የመግቢያ ቁጥጥር)"],
+"Office machine maintenance":["Suphaa maashinoota waajjiraa", "የቢሮ ማሽኖች ጥገና"],
+"Router, switch, CCTV, access control and server configuration":["Qindaa’ina raawutarii, siwiichii, CCTV, to’annoo seensaa fi sarvarii", "የራውተር፣ ስዊች፣ CCTV፣ የመግቢያ ቁጥጥር እና ሰርቨር ውቅር"],
+"IT equipment supply at competitive prices with attractive business offers":["Dhiyeessii meeshaalee IT gatii dorgomaa fi dhiyeessii daldalaa hawwataa ta’een", "የአይቲ መሣሪያዎች አቅርቦት በተመጣጣኝ ዋጋ እና ማራኪ የንግድ አቅርቦት"],
 'Log in':['Seeni','ግባ'],
 'Light / dark':['Ifa / dukkana','ብርሃን / ጨለማ'],
 'Information systems and network security professional. I run systems, design networks, build web and mobile applications, and teach ICT.':['Ogeessa sirna odeeffannoo fi nageenya neetwoorkii. Sirnoota nan bulcha, neetwoorkii nan qopheessa, appilikeeshinii weebii fi mobaayilaa nan hojjedha, ICT nan barsiisa.','የኢንፎርሜሽን ሲስተምስ እና የኔትወርክ ደህንነት ባለሙያ። ሲስተሞችን አስተዳድራለሁ፣ ኔትወርኮችን እነድፋለሁ፣ የድር እና የሞባይል መተግበሪያዎችን እሠራለሁ፣ አይሲቲ አስተምራለሁ።'],
