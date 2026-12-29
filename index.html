@@ -96,6 +96,7 @@ form.card{display:flex;flex-direction:column;gap:6px}
 .day i{width:45%;border-radius:4px 4px 0 0;background:#7c3aed}.day i+i,.key{background:#d97706}
 .key,.key1{display:inline-block;width:11px;height:11px;margin:0 6px 0 12px}.key1{background:#7c3aed}
 .axis{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft)}
+#cap{display:block;width:220px;max-width:100%;border-radius:8px;border:1px solid var(--line)}
 #app .qr{background:#fff;border-radius:8px;max-width:220px}
 .tools{float:right;display:none;gap:4px}.editing .tools{display:flex}.w.off{display:none}.editing .w.off{display:block;opacity:.5}
 .services{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;counter-reset:s}.services li{counter-increment:s;border-top:4px solid var(--cable);border-radius:8px;padding:16px 18px;background:color-mix(in srgb,var(--link) 9%,transparent);font-weight:600;transition:transform .25s,box-shadow .25s}.services li::before{content:counter(s,decimal-leading-zero);display:block;font:700 1.5rem Sora,sans-serif;color:var(--link)}.services li:hover{transform:translateY(-6px);box-shadow:0 10px 24px #7c3aed40}
@@ -120,7 +121,7 @@ body.bc-printing #bc-sheet{display:grid;grid-template-columns:repeat(2,90mm);gri
 #card h2::after{margin-left:auto;margin-right:auto}#card .bcard{margin:14px auto 0;text-align:left}
 #card+section{border-top:2px solid var(--line);margin-top:48px;padding-top:48px}
 @page{size:A4;margin:10mm}
-#stats+#mode{margin-left:0}
+footer #stats{margin-left:0}
 #dash{width:min(440px,92vw);border:2px solid var(--line);border-radius:16px;padding:22px;background:#fff;color:#1c1038;text-align:center}
 #dash::backdrop{background:#000a}#dash h2{margin-top:0;color:#4c1d95}#dash h2::after{margin-left:auto;margin-right:auto}
 .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-grid div{background:#f0e9fd;border-radius:10px;padding:12px}
@@ -129,7 +130,7 @@ body.bc-printing #bc-sheet{display:grid;grid-template-columns:repeat(2,90mm);gri
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#home" class="on">Home</a><a href="#services">Services</a><a href="#card">Business card</a><a href="#education">Education</a><a href="#login">Log in</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="stats" type="button">Analytics</button><button id="mode" type="button">Light / dark</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></div></nav>
+<nav><div class="wrap"><a href="#home" class="on">Home</a><a href="#services">Services</a><a href="#card">Business card</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="#app/login">Log in</a><button id="mode" type="button">Light / dark</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></div></nav>
 <dialog id="dash" aria-labelledby="dash-h">
 <h2 id="dash-h">Website dashboard</h2>
 <div class="dash-grid">
@@ -209,8 +210,6 @@ body.bc-printing #bc-sheet{display:grid;grid-template-columns:repeat(2,90mm);gri
 <div><b>Cisco</b><span>CCNA, Routing and Switching</span></div>
 <div><b>Recognition</b><span>Harambee University certificate for outstanding community service</span></div>
 </div></section>
-<section id="login"><h2>Log in</h2>
-<a class="btn" href="#app/login">Log in</a></section>
 <section id="experience"><h2>Experience</h2>
 <ul class="path">
 <li><h3>System Administrator and ICT Director</h3><p>Borikof Trading Share Company, 3 years</p></li>
@@ -227,6 +226,8 @@ body.bc-printing #bc-sheet{display:grid;grid-template-columns:repeat(2,90mm);gri
 <div><b>Support and office</b><span>Computer maintenance and troubleshooting, Word, Excel, PowerPoint</span></div>
 <div><b>Languages</b><span>Afaan Oromo, Amharic, English</span></div>
 </div></section>
+<section id="login"><h2>Log in</h2>
+<a class="btn" href="#app/login">Log in</a></section>
 </main>
 <footer id="contact"><div class="wrap"><h2>Contact</h2>
 <p><a href="mailto:sudimustefa2012@gmail.com">sudimustefa2012@gmail.com</a></p>
@@ -235,7 +236,7 @@ body.bc-printing #bc-sheet{display:grid;grid-template-columns:repeat(2,90mm);gri
 <p class="social"><a href="https://wa.me/251921713568" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a> <a href="https://t.me/+251921713568" target="_blank" rel="noopener"><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram</a> <a href="https://web.facebook.com/profile.php?id=100006179389193" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</a></p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
-</div></footer>
+<p><button id="stats" type="button">Analytics</button></p></div></footer>
 <script>
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
 try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
@@ -2732,9 +2733,23 @@ const go=p=>{if(location.hash===p)route();else location.hash=p};
 function signIn(u){me=u;pending=null;save('demo-session',u.id);log('login.success',u.email);go(can('staff')?'#app/dashboard':'#app/account')}
 const badPw=p=>p.length<10||!/\d/.test(p)||!/[a-z]/i.test(p)?'Use 10 or more characters, with a letter and a number.':'';
 
+let captcha='';
+function drawCaptcha(){
+ const c=box.querySelector('#cap');if(!c)return;
+ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',x=c.getContext('2d'),r=Math.random;
+ captcha=[...crypto.getRandomValues(new Uint8Array(5))].map(n=>A[n%32]).join('');
+ x.fillStyle='#f0e9fd';x.fillRect(0,0,220,70);
+ const line=()=>{x.strokeStyle=`hsl(${r()*360},60%,45%)`;x.beginPath();x.moveTo(r()*220,r()*70);x.lineTo(r()*220,r()*70);x.stroke()};
+ for(let i=0;i<6;i++)line();
+ x.font='bold 34px monospace';x.textAlign='center';x.textBaseline='middle';
+ [...captcha].forEach((ch,i)=>{x.save();x.translate(30+i*40,35+r()*10-5);x.rotate(r()*.6-.3);x.fillStyle='#35176e';x.fillText(ch,0,0);x.restore()});
+ for(let i=0;i<3;i++)line();
+ for(let i=0;i<120;i++){x.fillStyle='#5d5078';x.fillRect(r()*220,r()*70,2,2)}
+}
+
 const views={
 login(){return pending?`<h1>Enter your security code</h1><form class="card" data-f="mfa">${field('code','6-digit code or recovery code')}<button>Verify</button></form>`
- :`<h1>Log in</h1><form class="card" data-f="login">${field('email','Email','email')}${field('password','Password','password')}<button>Log in</button></form>
+ :`<h1>Log in</h1><form class="card" data-f="login">${field('email','Email','email')}${field('password','Password','password')}<canvas id="cap" width="220" height="70" role="img" aria-label="Security code picture"></canvas><button type="button" data-a="captcha">New code</button>${field('captcha','Type the 5 characters in the picture','text','maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"')}<button>Log in</button></form>
  <p><a href="#app/forgot">Forgot your password?</a> · <a href="#app/register">Create an account</a></p>
  <div class="card"><b>Sample accounts</b><br>admin@demo.test, manager@demo.test, staff@demo.test, user@demo.test<br>Password: <code>Demo12345!</code></div>`},
 register(){return`<h1>Create an account</h1><form class="card" data-f="register">${field('name','Full name')}${field('email','Email','email')}${field('password','Password','password')}${field('confirm','Repeat password','password')}<button>Register</button></form>`},
@@ -2781,6 +2796,7 @@ function route(){
  <p class="a-demo">Demo: data stays in this browser only. It is not real security, so do not use a real password. <button data-a="wipe">Reset demo</button></p>
  <div class="a-main ${['login','register','forgot','account'].includes(v)?'a-narrow':''}">${flash?`<p class="msg" role="status">${esc(flash)}</p>`:''}${body}</div>`;
  flash='';
+ drawCaptcha();
 }
 const say=t=>{flash=t;route()};
 
@@ -2789,6 +2805,7 @@ box.addEventListener('submit',async e=>{
  const f=e.target.dataset.f, d=Object.fromEntries(new FormData(e.target)), email=(d.email||'').trim().toLowerCase();
  const byEmail=db.users.find(u=>u.email===email);
  if(f==='login'){
+  if(d.captcha.trim().toUpperCase()!==captcha)return say('The picture code is not correct. Try the new one.');
   if(db.logs.filter(l=>l.email===email&&l.action==='login.failed'&&l.t>Date.now()-9e5).length>=5)return say('Too many attempts. Wait 15 minutes.');
   if(!byEmail||!byEmail.active||await hash(d.password,byEmail.salt)!==byEmail.hash){log('login.failed',email);return say('Wrong email or password.')}
   if(byEmail.mfa){pending=byEmail;route()}else signIn(byEmail);
@@ -2815,6 +2832,7 @@ box.addEventListener('click',e=>{
  const b=e.target.closest('button[data-a]');if(!b)return;
  const a=b.dataset.a;
  if(a==='theme')document.getElementById('mode').click();
+ else if(a==='captcha')drawCaptcha();
  else if(a==='logout'){log('logout',me.email);me=null;newSecret=null;save('demo-session',null);go('#app/login')}
  else if(a==='wipe'){if(confirm('Delete all demo data?')){mem={};try{localStorage.removeItem(KEY);localStorage.removeItem('demo-session')}catch(x){}me=pending=resetFor=newSecret=null;location.hash='#app/login';init()}}
  else if(a==='mfaStart'){newSecret=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>B32[x%32]).join('');route()}
